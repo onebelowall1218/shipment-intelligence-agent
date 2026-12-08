@@ -12,6 +12,47 @@ from tests.scripted_model import ScriptedModel
 QUESTION = {"message": "Why is XND-0005 held?"}
 
 
+def test_follow_up_uses_active_shipment_and_a_fresh_cutoff():
+    with TestClient(create_app(agent=build_agent(ScriptedModel()))) as client:
+        prompt = client.post("/chat", json={"message": "Where is it?"}).json()
+        assert prompt["outcome"] == "missing_id"
+        assert prompt["remaining_tool_calls"] == 10
+        session = {"session_id": prompt["session_id"]}
+
+        first = client.post("/chat", json=session | {"message": "Where is XND-0009?"}).json()
+        assert "Louisville" in first["draft"]["text"]
+        follow_up = client.post("/chat", json=session | {
+            "message": "Has it moved?", "as_of": "2026-12-01T12:30:00Z",
+        }).json()
+        assert follow_up["agent_outcome"] == "tool_used"
+        assert follow_up["remaining_tool_calls"] == 8
+        assert "Denver" in follow_up["draft"]["text"]
+
+
+def test_only_successful_explicit_lookup_switches_the_shipment_in_its_session():
+    with TestClient(create_app()) as client:
+        first = client.post("/chat", json=QUESTION).json()
+        assert first["agent_outcome"] == "fallback"
+        assert first["bottleneck"] == "missing_documents"
+        session = {"session_id": first["session_id"]}
+
+        switched = client.post("/chat", json=session | {"message": "Where is XND-0001?"}).json()
+        assert switched["bottleneck"] == "on_track"
+        for message, outcome in [
+            ("Where is XND-9999?", "unknown_shipment"),
+            ("Compare XND-0005 and XND-0009", "multiple_ids"),
+        ]:
+            rejected = client.post("/chat", json=session | {"message": message}).json()
+            assert rejected["outcome"] == outcome
+            assert rejected["remaining_tool_calls"] == 8
+
+        follow_up = client.post("/chat", json=session | {"message": "Has it moved?"}).json()
+        assert follow_up["bottleneck"] == "on_track"
+        fresh = client.post("/chat", json={"message": "Has it moved?"}).json()
+        assert fresh["session_id"] != session["session_id"]
+        assert fresh["outcome"] == "missing_id"
+
+
 def test_session_budget_across_turns_and_new_chat():
     with TestClient(create_app(agent=build_agent(ScriptedModel()), tool_limit=2)) as client:
         first = client.post("/chat", json=QUESTION).json()

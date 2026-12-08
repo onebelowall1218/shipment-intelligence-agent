@@ -1,5 +1,4 @@
 import logging
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Lock, get_ident
@@ -14,9 +13,10 @@ from typing import Annotated
 
 from .agent import configured_agent
 from .chat import handle_chat
+from .config import settings
 from .fixtures import DATA_DIR, load_fixtures
 from .models import Audience, PartnerEvent, Record, utc
-from .sessions import BudgetExhausted, SessionBudgets
+from .sessions import BudgetExhausted, ChatSessions
 from .store import EventStore, ReplayGate
 
 LOGGER = logging.getLogger(__name__)
@@ -46,7 +46,7 @@ def create_app(
     except (OSError, ValueError, TypeError, KeyError) as error:
         LOGGER.error("fixture_load_failed error_type=%s", type(error).__name__)
         dataset = store = None
-    budgets = SessionBudgets(tool_limit)
+    sessions = ChatSessions(tool_limit)
     if use_configured_agent:
         agent = configured_agent()
     replay_gates = {}
@@ -96,10 +96,10 @@ def create_app(
             return unavailable(request_id)
         if live_clock and payload.as_of:
             return JSONResponse({"request_id": request_id, "outcome": "demo_cutoff_disabled"}, status_code=422)
-        session_id = payload.session_id or budgets.create()
+        session_id = payload.session_id or sessions.create()
         base = {"request_id": request_id, "session_id": session_id}
         try:
-            remaining = budgets.remaining(session_id)
+            remaining = sessions.remaining(session_id)
         except KeyError:
             return JSONResponse({**base, "outcome": "unknown_session", "remaining_tool_calls": None,
                                  "message": "Start a new chat to continue."}, status_code=404)
@@ -109,7 +109,7 @@ def create_app(
                 raise BudgetExhausted
             result = handle_chat(
                 payload.message, payload.audience, clock, request_id, store=store,
-                rules=dataset.rules, agent=agent, budgets=budgets, session_id=session_id,
+                rules=dataset.rules, agent=agent, sessions=sessions, session_id=session_id,
             )
         except BudgetExhausted:
             return JSONResponse({
@@ -118,10 +118,10 @@ def create_app(
             }, status_code=429)
         except Exception as error:
             LOGGER.error("chat_failed request_id=%s error_type=%s", request_id, type(error).__name__)
-            return unavailable(request_id, session_id=session_id, remaining_tool_calls=budgets.remaining(session_id))
+            return unavailable(request_id, session_id=session_id, remaining_tool_calls=sessions.remaining(session_id))
         return {
             **base, **jsonable_encoder(result),
-            "remaining_tool_calls": budgets.remaining(session_id),
+            "remaining_tool_calls": sessions.remaining(session_id),
         }
 
     @app.post("/events")
@@ -166,8 +166,8 @@ def unavailable(request_id: str, **context) -> JSONResponse:
 
 
 app = create_app(
-    use_configured_agent=os.getenv("XINDUS_OFFLINE") != "1",
-    tool_limit=int(os.getenv("XINDUS_TOOL_LIMIT", "10")),
-    live_clock=os.getenv("XINDUS_LIVE_CLOCK") == "1",
-    duplicate_demo=os.getenv("XINDUS_DUPLICATE_DEMO") == "1",
+    use_configured_agent=not settings.offline,
+    tool_limit=settings.tool_limit,
+    live_clock=settings.live_clock,
+    duplicate_demo=settings.duplicate_demo,
 )

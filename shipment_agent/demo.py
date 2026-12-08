@@ -1,6 +1,5 @@
 import argparse
 import json
-import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from urllib.request import Request, urlopen
@@ -8,8 +7,9 @@ from uuid import uuid4
 
 from .agent import build_agent, openai_model
 from .chat import handle_chat
+from .config import settings
 from .fixtures import load_fixtures
-from .sessions import SessionBudgets
+from .sessions import ChatSessions
 from .store import EventStore
 
 
@@ -39,15 +39,16 @@ def duplicate_demo(base_url: str) -> None:
 
 
 def live_smoke() -> None:
-    if not os.getenv("OPENAI_API_KEY"):
-        raise SystemExit("Set OPENAI_API_KEY to run the live smoke check.")
-    model_id = os.getenv("XINDUS_SMOKE_MODEL", "gpt-6-luna")
+    if settings.openai_api_key is None:
+        raise SystemExit("Set OPENAI_API_KEY in .env to run the live smoke check.")
+    model_id = settings.smoke_model
+    model = openai_model(model_id, api_key=settings.openai_api_key, debug=settings.debug_openai)
     dataset = load_fixtures()
-    budgets = SessionBudgets()
+    sessions = ChatSessions(settings.tool_limit)
     result = handle_chat(
         "Why is XND-0005 held?", "consumer", lambda: dataset.rules.demo_as_of, uuid4().hex,
-        store=EventStore(dataset), rules=dataset.rules, agent=build_agent(openai_model(model_id)),
-        budgets=budgets, session_id=budgets.create(),
+        store=EventStore(dataset), rules=dataset.rules, agent=build_agent(model),
+        sessions=sessions, session_id=sessions.create(),
     )
     print(json.dumps({
         "model": model_id, "agent_outcome": result.agent_outcome, "fallback_reason": result.fallback_reason,

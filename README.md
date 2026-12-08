@@ -4,84 +4,37 @@ A local WhatsApp-style demo for India-to-US shipments. It shows the last confirm
 
 ## Run locally
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run these commands from the project folder. `uv sync` creates the project's Python 3.12 environment.
-
-With an active Python 3.12 virtual environment, you can also install with `python -m pip install -r requirements.txt`. Use `python -m uvicorn shipment_agent.api:app --host 127.0.0.1 --port 8000` to start the server.
+Use Python 3.12 and run the setup commands once from the project folder.
 
 ### macOS
 
 ```sh
-uv sync --locked --python 3.12
-export XINDUS_OFFLINE=1 XINDUS_DUPLICATE_DEMO=1
-uv run --locked uvicorn shipment_agent.api:app --host 127.0.0.1 --port 8000
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ### Windows PowerShell
 
 ```powershell
-$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
-uv sync --locked --python 3.12
-$env:XINDUS_OFFLINE = '1'
-$env:XINDUS_DUPLICATE_DEMO = '1'
-uv run --locked uvicorn shipment_agent.api:app --host 127.0.0.1 --port 8000
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-Start Uvicorn once. To try the API directly, open [Swagger](http://127.0.0.1:8000/docs) or send a curl request. The optional [chat page](http://127.0.0.1:8000/) is served by the same process and calls `POST /chat`. Try **Why hasn't XND-0007 moved?** Opening `index.html` directly makes the browser resolve `/chat` as a local file, such as `file:///D:/chat`. Use the localhost URL so requests reach FastAPI.
+### Start the demo
 
-The startup warning `fixture_event_invalid shipment_id=XND-0019` comes from an intentionally malformed mock event. `Application startup complete` confirms the server started. The demo cutoff is **Dec 1, 2026, 12:00 UTC**. Use **As of (UTC)** to replay another point in the shipment history.
+For live replies, copy `.env.example` to `.env` and fill in `OPENAI_API_KEY` with your [OpenAI API key](https://platform.openai.com/api-keys). An empty or missing key uses template replies. The app reads `.env` at startup, so restart after editing it.
 
-### Live OpenAI agent
-
-A valid **OpenAI API key is required for live model calls**. The offline mode above and deterministic pytest suite run without credentials. Create a key in [OpenAI API keys](https://platform.openai.com/api-keys), then set it in the terminal where you will start Uvicorn. [OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart)
-
-**macOS**
+From the project folder with the virtual environment active, run:
 
 ```sh
-printf 'OpenAI API key: '
-read -r -s OPENAI_API_KEY
-printf '\n'
-export OPENAI_API_KEY XINDUS_OFFLINE=0
-uv run --locked uvicorn shipment_agent.api:app --host 127.0.0.1 --port 8000
+uvicorn shipment_agent.api:app
 ```
 
-**Windows PowerShell**
+Open the [chat](http://127.0.0.1:8000/) or [Swagger](http://127.0.0.1:8000/docs). The startup warning for `XND-0019` is expected because the fixture intentionally includes a malformed event. The default demo cutoff is **Dec 1, 2026, 12:00 UTC**. Use **As of (UTC)** to replay another point in the shipment history.
 
-```powershell
-$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
-$env:XINDUS_OFFLINE = '0'
-uv run --locked uvicorn shipment_agent.api:app --host 127.0.0.1 --port 8000
-```
-
-If you already have a `.env` file, stop the running server before restarting. Use one of the commands below to load the file without older shell overrides. An exported value takes precedence over `--env-file`. Updating the file also leaves an already-running server's configuration in place until restart.
-
-```sh
-env -u OPENAI_API_KEY -u XINDUS_OFFLINE -u XINDUS_MODEL -u OPENAI_BASE_URL -u OPENAI_API_BASE \
-  uv run --locked --env-file .env uvicorn shipment_agent.api:app --host 127.0.0.1 --port 8000
-```
-
-```powershell
-Remove-Item Env:OPENAI_API_KEY,Env:XINDUS_OFFLINE,Env:XINDUS_MODEL,Env:OPENAI_BASE_URL,Env:OPENAI_API_BASE -ErrorAction SilentlyContinue
-uv run --locked --env-file .env uvicorn shipment_agent.api:app --host 127.0.0.1 --port 8000
-```
-
-Stop the previous Uvicorn process with **Ctrl+C** before starting it in another mode. The chat shows **Template reply** in offline mode or when the agent falls back. A live smoke check failing with HTTP 401 means the API rejected the configured credential.
-
-An OpenAI HTTP 400 can still produce a successful `/chat` response through the template fallback. Check the `agent_error` log for `provider_detail`, `provider_code`, and `provider_param`. The `diagnosis_tool_called` field tells you whether the failure happened before or after the tool ran.
-
-If those fields are empty, restart with `XINDUS_DEBUG_OPENAI=1` and send one chat message. The `openai_http` line shows the destination host and path, status, response headers selected for diagnosis, and a client request ID. It leaves credentials and message contents out of the trace. The client request ID lets OpenAI support check whether the request reached their API. [OpenAI request debugging](https://developers.openai.com/api/reference/overview#debugging-requests)
-
-### Run settings
-
-| Setting | Effect |
-| --- | --- |
-| `XINDUS_OFFLINE=1` | Use local template replies. Set `0` with a valid `OPENAI_API_KEY` for the live agent. |
-| `XINDUS_LIVE_CLOCK=1` | Use the server's current UTC time. The default is the fixed fixture cutoff, with optional per-chat `as_of`. Clock mode is independent of model mode. |
-| `XINDUS_DUPLICATE_DEMO=1` | Enable the explicit two-worker replay. Ordinary event requests use the regular ingestion path. |
-| `XINDUS_TOOL_LIMIT` | Tool budget per chat session. Defaults to `10`. **New chat** starts a fresh session and budget. |
-| `XINDUS_MODEL` | Live agent model ID. Defaults to `gpt-6.2-sol`. |
-| `XINDUS_SMOKE_MODEL` | Model ID for the independent live smoke check. Defaults to `gpt-6-luna`. |
-
-`--host 127.0.0.1` binds the demo locally. `--port 8000` selects the port. If you change it, use that port in the browser, curl commands, and the duplicate demo's `--url` option.
+Try **“Why is XND-0005 held?”** followed by **“What should I do next?”**. The second question uses the same shipment. Mention a different valid shipment ID to switch. Reloading the same tab restores the transcript and its evidence. **New chat** clears that conversation and gives you a fresh tool budget. After a server restart, use **New chat** to start a fresh session.
 
 ## HTTP API
 
@@ -91,10 +44,10 @@ See [Swagger UI](http://127.0.0.1:8000/docs) or the [OpenAPI schema](http://127.
 
 | JSON field | Type | Meaning |
 | --- | --- | --- |
-| `message` | string, required | Chat message with one Xindus shipment ID, such as `XND-0007`. |
+| `message` | string, required | Include one Xindus shipment ID to select a shipment. Follow-ups can omit it. |
 | `audience` | string | `consumer` (default), `seller`, or `partner`. |
 | `as_of` | string, optional | ISO 8601 timestamp with a UTC offset, e.g. `2026-12-01T12:30:00Z`. Omit it for the fixture cutoff. Accepted in demo clock mode. |
-| `session_id` | string, optional | Omit it on the first request. Copy the ID from a successful response into follow-up requests to share the tool budget. |
+| `session_id` | string, optional | Omit it on the first request. Copy the ID from a successful response into follow-up requests to retain the selected shipment and tool budget. |
 
 **macOS**
 
@@ -174,16 +127,31 @@ Submit the exact same body again to see `duplicate` with the original event refe
 | 5 min | Run the duplicate walkthrough with `XND-0020`. | One accepted request, one duplicate, one shared event reference, and observable lock wait. |
 | 5 min | Read the pytest JSON report and discuss next steps. | Each case records the reply, evidence, agent outcome, and score. |
 
-Run the duplicate walkthrough from a second terminal while the app is listening:
+Set `XINDUS_DUPLICATE_DEMO=1` in `.env`, then restart the app. Run the duplicate walkthrough from a second terminal with the virtual environment active:
 
-```powershell
-$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
-uv run --locked python -m shipment_agent.demo duplicate
+```sh
+python -m shipment_agent.demo duplicate
 ```
 
-Ordinary `POST /events` requests submit once. The walkthrough sends two simultaneous requests with the same event key and enables a brief pause under that key's lock. Both responses report the same receipt time and event reference. The new handover becomes visible in the chat for `XND-0020`.
+The walkthrough sends two concurrent requests with the same event key. Look for one accepted event and one duplicate with the same receipt time and event reference. The new handover becomes visible in the chat for `XND-0020`.
 
-Run `uv run --locked pytest -q` for the offline checks. With a valid API key set, run `uv run --locked python -m shipment_agent.demo live-smoke` for one unscored GPT‑6 Luna check.
+Run `python -m pytest -q` for the offline checks. With a valid API key in `.env`, run `python -m shipment_agent.demo live-smoke` for an unscored live check.
+
+## Optional settings
+
+Add these to `.env` when needed.
+
+| Setting | Effect |
+| --- | --- |
+| `XINDUS_OFFLINE=1` | Use template replies even when a key is configured. |
+| `XINDUS_LIVE_CLOCK=1` | Use the server's current UTC time. The default is the fixture cutoff with an optional per-chat override. |
+| `XINDUS_DUPLICATE_DEMO=1` | Enable the two-worker replay. |
+| `XINDUS_TOOL_LIMIT` | Tool calls per chat. Defaults to `10`. |
+| `XINDUS_MODEL` | Live agent model. Defaults to `gpt-6.2-sol`. |
+| `XINDUS_SMOKE_MODEL` | Live smoke-check model. Defaults to `gpt-6-luna`. |
+| `XINDUS_DEBUG_OPENAI=1` | Enable the `openai_http` trace with the endpoint and request IDs. |
+
+If a live request falls back to a template, check `agent_outcome` and `fallback_reason` in the response, then find the matching `agent_error` in the server log. Enable the trace when the provider response lacks an error code or request ID.
 
 ## How the pieces fit
 

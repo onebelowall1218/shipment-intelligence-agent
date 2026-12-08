@@ -59,7 +59,21 @@
     const context = document.querySelector('#context');
     const newChat = document.querySelector('#new-chat');
     const send = document.querySelector('#send');
-    const sessionKey = 'xindus-chat-session';
+    const audience = document.querySelector('#audience');
+    const cutoff = document.querySelector('#cutoff');
+    const chatKey = 'xindus-chat';
+    let chat = {messages: []};
+
+    function saveChat() {
+      chat.audience = audience.value;
+      chat.cutoff = cutoff.value;
+      chat.status = context.textContent;
+      try {
+        sessionStorage.setItem(chatKey, JSON.stringify(chat));
+      } catch {
+        // The open page still works if browser storage is unavailable.
+      }
+    }
 
     function bubble(kind, message, claims = []) {
       const card = document.createElement('div');
@@ -84,6 +98,12 @@
       thread.scrollTop = thread.scrollHeight;
     }
 
+    function addMessage(kind, message, claims = []) {
+      chat.messages.push({kind, message, claims});
+      bubble(kind, message, claims);
+      saveChat();
+    }
+
     function greet() {
       bubble('agent', 'Ask me about a shipment. Try “Why hasn’t XND-0007 moved?”');
     }
@@ -96,13 +116,26 @@
       thread.append(link);
       field.disabled = send.disabled = newChat.disabled = true;
     } else {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(chatKey));
+        if (Array.isArray(saved?.messages)) chat = saved;
+      } catch {
+        // Start with an empty chat if saved data cannot be read.
+      }
+      audience.value = chat.audience ?? audience.value;
+      cutoff.value = chat.cutoff ?? cutoff.value;
+      context.textContent = chat.status ?? context.textContent;
       greet();
+      for (const {kind, message, claims} of chat.messages) bubble(kind, message, claims);
+      audience.addEventListener('change', saveChat);
+      cutoff.addEventListener('change', saveChat);
     }
     newChat.addEventListener('click', () => {
-      sessionStorage.removeItem(sessionKey);
+      chat = {messages: []};
       thread.replaceChildren();
       context.textContent = 'New chat';
       greet();
+      saveChat();
       field.focus();
     });
 
@@ -110,12 +143,10 @@
       event.preventDefault();
       const message = field.value.trim();
       if (!message) return;
-      const payload = {message, audience: document.querySelector('#audience').value};
-      const sessionId = sessionStorage.getItem(sessionKey);
-      const cutoff = document.querySelector('#cutoff').value;
-      if (sessionId) payload.session_id = sessionId;
-      if (cutoff) payload.as_of = cutoff + ':00Z';
-      bubble('user', message);
+      const payload = {message, audience: audience.value};
+      if (chat.sessionId) payload.session_id = chat.sessionId;
+      if (cutoff.value) payload.as_of = cutoff.value + ':00Z';
+      addMessage('user', message);
       field.value = '';
       newChat.disabled = send.disabled = true;
       try {
@@ -123,14 +154,14 @@
           method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
         });
         const reply = await response.json();
-        if (reply.session_id) sessionStorage.setItem(sessionKey, reply.session_id);
-        bubble('agent', reply.draft?.text || reply.message || 'Check your message and UTC cutoff.', reply.draft?.claims);
+        if (reply.session_id) chat.sessionId = reply.session_id;
         const time = reply.as_of ? reply.as_of.replace('T', ' ').replace(/(?:\+00:00|Z)$/, ' UTC') : '';
         const budget = reply.remaining_tool_calls == null ? '' : reply.remaining_tool_calls + ' tool calls left';
         const mode = reply.agent_outcome === 'fallback' ? 'Template reply' : '';
         context.textContent = [time, budget, mode].filter(Boolean).join(' · ');
+        addMessage('agent', reply.draft?.text || reply.message || 'Check your message and UTC cutoff.', reply.draft?.claims);
       } catch (error) {
-        bubble('agent', 'Could not reach the tracking service.');
+        addMessage('agent', 'Could not reach the tracking service.');
       } finally {
         newChat.disabled = send.disabled = false;
         field.focus();

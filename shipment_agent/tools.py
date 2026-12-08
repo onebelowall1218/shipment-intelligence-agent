@@ -6,7 +6,7 @@ from langchain.tools import ToolRuntime, tool
 
 from .diagnosis import Diagnosis, diagnose
 from .models import Audience, Rules, Snapshot
-from .sessions import SessionBudgets
+from .sessions import ChatSessions
 from .timeline import build_timeline
 
 
@@ -15,7 +15,7 @@ class RequestContext:
     snapshot: Snapshot
     rules: Rules
     audience: Audience
-    budgets: SessionBudgets
+    sessions: ChatSessions
     session_id: str
     diagnosis: Diagnosis | None = field(default=None, init=False)
     tool_called: bool = field(default=False, init=False)
@@ -27,7 +27,7 @@ class RequestContext:
             if self._failure:
                 raise self._failure
             if self.diagnosis is None:
-                self.budgets.reserve(self.session_id)
+                self.sessions.reserve(self.session_id)
                 try:
                     self.diagnosis = diagnose(build_timeline(self.snapshot), self.rules)
                 except Exception as error:

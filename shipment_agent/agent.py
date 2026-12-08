@@ -1,6 +1,5 @@
 import json
 import logging
-import os
 import re
 from dataclasses import dataclass
 from uuid import uuid4
@@ -10,14 +9,15 @@ from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitM
 from langchain.agents.structured_output import ToolStrategy
 from langchain_openai import ChatOpenAI
 from openai import DefaultHttpx2Client
+from pydantic import SecretStr
 
+from .config import settings
 from .models import Record
 from .replies import Focus
 from .sessions import BudgetExhausted
 from .tools import RequestContext, get_diagnosis
 
 LOGGER = logging.getLogger(__name__)
-DEFAULT_MODEL = "gpt-6.2-sol"
 
 
 class ResponsePlan(Record):
@@ -49,11 +49,12 @@ def build_agent(model):
     )
 
 
-def openai_model(model_id: str):
+def openai_model(model_id: str, *, api_key: SecretStr, debug: bool = False):
     return ChatOpenAI(
-        model=model_id, use_responses_api=True, reasoning_effort="low",
+        model=model_id, api_key=api_key, base_url="https://api.openai.com/v1",
+        use_responses_api=True, reasoning_effort="low",
         timeout=12, max_retries=0, model_kwargs={"parallel_tool_calls": False}, store=False,
-        http_client=traced_openai_client() if os.getenv("XINDUS_DEBUG_OPENAI") == "1" else None,
+        http_client=traced_openai_client() if debug else None,
     )
 
 
@@ -76,9 +77,11 @@ def traced_openai_client():
 
 
 def configured_agent():
-    if not os.getenv("OPENAI_API_KEY"):
+    if settings.openai_api_key is None:
         return None
-    return build_agent(openai_model(os.getenv("XINDUS_MODEL", DEFAULT_MODEL)))
+    return build_agent(openai_model(
+        settings.model, api_key=settings.openai_api_key, debug=settings.debug_openai,
+    ))
 
 
 def run_agent(agent, message: str, context: RequestContext, request_id: str) -> AgentResult:
