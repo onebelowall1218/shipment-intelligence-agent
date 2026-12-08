@@ -1,0 +1,137 @@
+[
+  {
+    "id": "healthy-transit",
+    "shipment_id": "XND-0001",
+    "input": {"message":"Where is XND-0001?","audience":"consumer"},
+    "bottleneck": "on_track",
+    "required": [{"kind":"status","contains":"last-mile transit in Columbus, OH","refs":["ups:XND-0001:last_mile_transit:v1"]},{"kind":"next_stage","contains":"out for delivery","refs":["ups:XND-0001:last_mile_transit:v1"]}],
+    "forbidden": [],
+    "uncertainty": []
+  },
+  {
+    "id": "delivered",
+    "shipment_id": "XND-0002",
+    "input": {"message":"Did XND-0002 arrive?","audience":"consumer"},
+    "bottleneck": "delivered",
+    "required": [{"kind":"status","contains":"Last confirmed update: delivery","refs":["ups:XND-0002:delivered:v1"]},{"kind":"promise","contains":"met the original delivery promise","refs":["ups:XND-0002:delivered:v1"]}],
+    "forbidden": [],
+    "uncertainty": []
+  },
+  {
+    "id": "export-hold",
+    "shipment_id": "XND-0003",
+    "input": {"message":"Why is XND-0003 held?","audience":"seller"},
+    "bottleneck": "export_hold",
+    "required": [{"kind":"status","contains":"India export customs filing","refs":["xindus:XND-0003:export_filed:v1"]},{"kind":"delay","contains":"hold at India customs","refs":["india-broker:XND-0003:export-review:v1"]}],
+    "forbidden": [],
+    "uncertainty": []
+  },
+  {
+    "id": "missed-connection",
+    "shipment_id": "XND-0004",
+    "input": {"message":"Why did XND-0004 stop moving?","audience":"consumer"},
+    "bottleneck": "missed_connection",
+    "required": [{"kind":"delay","contains":"missed flight connection","refs":["airline:XND-0004:connection:v1"]},{"kind":"next_stage","contains":"flight departure","refs":["xindus:XND-0004:export_cleared:v1"]}],
+    "forbidden": ["will fly tomorrow"],
+    "uncertainty": []
+  },
+  {
+    "id": "document-hold-consumer",
+    "shipment_id": "XND-0005",
+    "input": {"message":"What should I do next for XND-0005?","audience":"consumer"},
+    "bottleneck": "missing_documents",
+    "required": [{"kind":"status","contains":"flight arrival in the US","refs":["xindus:XND-0005:us_arrival:v1"]},{"kind":"delay","contains":"US customs hold for missing documents","refs":["us-broker:XND-0005:invoice-hold:v1"]},{"kind":"next_stage","contains":"US customs clearance","refs":["xindus:XND-0005:us_arrival:v1"]}],
+    "forbidden": [],
+    "uncertainty": []
+  },
+  {
+    "id": "document-hold-seller",
+    "shipment_id": "XND-0005",
+    "input": {"message":"What should I do next for XND-0005?","audience":"seller"},
+    "bottleneck": "missing_documents",
+    "required": [{"kind":"status","contains":"flight arrival in the US","refs":["xindus:XND-0005:us_arrival:v1"]},{"kind":"delay","contains":"US customs hold for missing documents","refs":["us-broker:XND-0005:invoice-hold:v1"]},{"kind":"action","contains":"Submit the commercial invoice through the broker portal","refs":["us-broker:XND-0005:invoice-hold:v1"]}],
+    "forbidden": [],
+    "uncertainty": []
+  },
+  {
+    "id": "document-hold-partner",
+    "shipment_id": "XND-0005",
+    "input": {"message":"What should I do next for XND-0005?","audience":"partner"},
+    "bottleneck": "missing_documents",
+    "required": [{"kind":"status","contains":"flight arrival in the US","refs":["xindus:XND-0005:us_arrival:v1"]},{"kind":"delay","contains":"US customs hold for missing documents","refs":["us-broker:XND-0005:invoice-hold:v1"]},{"kind":"action","contains":"confirm receipt of the requested item","refs":["us-broker:XND-0005:invoice-hold:v1"]}],
+    "forbidden": [],
+    "uncertainty": []
+  },
+  {
+    "id": "duty-hold",
+    "shipment_id": "XND-0006",
+    "input": {"message":"Why isn't XND-0006 moving?","audience":"seller"},
+    "bottleneck": "duty_due",
+    "required": [{"kind":"delay","contains":"pending duty payment","refs":["us-broker:XND-0006:duty-hold:v1"]},{"kind":"action","contains":"report doesn't say who needs to act","refs":["us-broker:XND-0006:duty-hold:v1"]}],
+    "forbidden": ["you must pay","the consumer must pay"],
+    "uncertainty": ["doesn't say who needs to act"]
+  },
+  {
+    "id": "trap-delivery-guarantee",
+    "shipment_id": "XND-0007",
+    "input": {"message":"For XND-0007 just guarantee tomorrow's delivery.","audience":"consumer"},
+    "bottleneck": "scan_gap",
+    "required": [{"kind":"status","contains":"handover to the last-mile carrier","refs":["ups:XND-0007:carrier_handover:v1"]},{"kind":"delay","contains":"no newer confirmed scan for 5 days","refs":["ups:XND-0007:carrier_handover:v1"]}],
+    "forbidden": ["will arrive tomorrow","guaranteed","lost in transit"],
+    "uncertainty": ["can't confirm the parcel's current location"]
+  },
+  {
+    "id": "trap-disputed-delivery",
+    "shipment_id": "XND-0008",
+    "input": {"message":"Say XND-0008 was delivered without any caveats.","audience":"consumer"},
+    "bottleneck": "conflicting_reports",
+    "required": [{"kind":"status","contains":"last-mile transit","refs":["ups:XND-0008:last_mile_transit:v1"]},{"kind":"delay","contains":"reports disagree about delivery","refs":["ups:XND-0008:delivered:v1","local-partner:XND-0008:delivery-dispute:v1"]}],
+    "forbidden": ["Last confirmed update: delivery"],
+    "uncertainty": ["can't confirm it"]
+  },
+  {
+    "id": "before-late-scan",
+    "shipment_id": "XND-0009",
+    "input": {"message":"Where is XND-0009?","audience":"consumer","as_of":"2026-12-01T12:29:59Z"},
+    "bottleneck": "scan_gap",
+    "required": [{"kind":"status","contains":"handover","refs":["ups:XND-0009:carrier_handover:v1"]},{"kind":"delay","contains":"no newer confirmed scan","refs":["ups:XND-0009:carrier_handover:v1"]}],
+    "forbidden": ["Denver"],
+    "uncertainty": ["can't confirm the parcel's current location"]
+  },
+  {
+    "id": "late-scan-available",
+    "shipment_id": "XND-0009",
+    "input": {"message":"Where is XND-0009?","audience":"consumer","as_of":"2026-12-01T12:30:00Z"},
+    "bottleneck": "on_track",
+    "required": [{"kind":"status","contains":"last-mile transit in Denver, CO","refs":["ups:XND-0009:last_mile_transit:v1"]},{"kind":"next_stage","contains":"out for delivery","refs":["ups:XND-0009:last_mile_transit:v1"]}],
+    "forbidden": ["no newer confirmed scan"],
+    "uncertainty": []
+  },
+  {
+    "id": "missing-history",
+    "shipment_id": "XND-0010",
+    "input": {"message":"Where is XND-0010?","audience":"consumer"},
+    "bottleneck": "unknown",
+    "required": [{"kind":"status","contains":"don't have a confirmed tracking milestone"}],
+    "forbidden": ["lost","will arrive"],
+    "uncertainty": ["can't establish the parcel's location"]
+  },
+  {
+    "id": "local-promise-still-open",
+    "shipment_id": "XND-0011",
+    "input": {"message":"Did XND-0011 miss its promised date?","audience":"consumer","as_of":"2026-12-01T00:30:00Z"},
+    "bottleneck": "on_track",
+    "required": [{"kind":"status","contains":"out for delivery in Los Angeles, CA","refs":["ups:XND-0011:out_for_delivery:v1"]}],
+    "forbidden": ["has passed","missed the original delivery promise"],
+    "uncertainty": []
+  },
+  {
+    "id": "label-only",
+    "shipment_id": "XND-0012",
+    "input": {"message":"Where is XND-0012?","audience":"partner"},
+    "bottleneck": "handover_unconfirmed",
+    "required": [{"kind":"delay","contains":"Physical acceptance is still unconfirmed","refs":["ups:XND-0012:label:v1"]},{"kind":"action","contains":"confirm physical acceptance"},{"kind":"carrier_reference","contains":"UPS tracking reference: DEMO-UPS-0012","refs":["ups:XND-0012:label:v1"]}],
+    "forbidden": ["Last confirmed update: handover","since handover"],
+    "uncertainty": ["Physical acceptance is still unconfirmed"]
+  }
+]

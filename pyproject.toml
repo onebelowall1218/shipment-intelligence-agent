@@ -1,0 +1,18 @@
+[project]
+name = "xindus-shipment-demo"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "langchain>=1.1,<2",
+    "langchain-openai>=1.6.3,<2",
+    "tzdata",
+    "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28,<1", "pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

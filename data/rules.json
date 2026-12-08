@@ -1,0 +1,25 @@
+{
+  "demo_as_of": "2026-12-01T12:00:00Z",
+  "expected_hours": {
+    "pickup": 12,
+    "export_filed": 24,
+    "export_cleared": 24,
+    "flight_departed": 30,
+    "us_arrival": 24,
+    "import_cleared": 24,
+    "carrier_handover": 48,
+    "last_mile_transit": 36,
+    "out_for_delivery": 12
+  },
+  "stale_after_hours": {
+    "pickup": 24,
+    "export_filed": 36,
+    "export_cleared": 36,
+    "flight_departed": 36,
+    "us_arrival": 36,
+    "import_cleared": 36,
+    "carrier_handover": 120,
+    "last_mile_transit": 48,
+    "out_for_delivery": 24
+  }
+}

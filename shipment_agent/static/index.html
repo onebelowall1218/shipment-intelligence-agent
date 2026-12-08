@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xindus Shipment Tracking</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#18322b;background:#eef2ee;color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px}
+    main{width:min(820px,100%);background:#f9faf7;border:1px solid #d6dfd6;border-radius:22px;overflow:hidden;box-shadow:0 16px 50px #1e3d2914}
+    header{padding:24px 28px;background:#173c32;color:#f6fbf5;display:flex;gap:16px;align-items:center;justify-content:space-between}
+    header p{margin:0;color:#c4ddcb;font-size:.85rem} h1{margin:4px 0 0;font-size:clamp(1.25rem,4vw,1.8rem);letter-spacing:-.035em}
+    button,input,select{font:inherit;color:inherit;border-radius:9px;padding:10px 12px;border:1px solid #c6d4c8;background:#fff}
+    button{cursor:pointer;font-weight:650}
+    button:disabled{cursor:wait;opacity:.6}
+    .quiet{color:#fff;background:transparent;border-color:#95aa9b;white-space:nowrap}
+    .controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;padding:16px 28px;border-bottom:1px solid #dbe4d9}
+    label{display:grid;gap:5px;font-size:.84rem;font-weight:650}
+    .context{margin:0 0 0 auto;color:#405e50;font-size:.85rem;line-height:1.5}
+    #thread{height:clamp(300px,51dvh,520px);overflow-y:auto;padding:22px 28px;display:flex;flex-direction:column;gap:12px;background:#edf3eb}
+    .bubble{max-width:min(580px,90%);border:1px solid #d7e2d6;border-radius:14px;padding:11px 14px;background:#fff;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+    .bubble.user{align-self:end;background:#d7ebd7;border-color:#c3dbc2}
+    .bubble.agent{align-self:start}
+    details{margin-top:10px;color:#405e50;font-size:.82rem;white-space:normal}
+    details ul{padding-left:17px;margin-bottom:0}
+    form{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px 28px}
+    #send{background:#235142;color:#fff;border-color:#235142}
+    :focus-visible{outline:3px solid #61a383;outline-offset:2px}
+    @media(max-width:560px){body{padding:10px}header,.controls,#thread,form{padding-inline:14px}.context{margin:0;width:100%}.bubble{max-width:94%}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p>Xindus</p><h1>Shipment tracking</h1></div>
+      <button class="quiet" id="new-chat" type="button">New chat</button>
+    </header>
+    <div class="controls">
+      <label>Audience
+        <select id="audience">
+          <option value="consumer">End consumer</option>
+          <option value="seller">Indian seller</option>
+          <option value="partner">Logistics partner</option>
+        </select>
+      </label>
+      <label>As of (UTC)<input type="datetime-local" id="cutoff"></label>
+      <p class="context" id="context" aria-live="polite">Using the fixture cutoff</p>
+    </div>
+    <section id="thread" role="log" aria-label="Chat messages" aria-live="polite"></section>
+    <form id="composer">
+      <input id="message" type="text" aria-label="Message" placeholder="Where is XND-0007?" maxlength="2000" required>
+      <button id="send">Send</button>
+    </form>
+  </main>
+  <script>
+    const thread = document.querySelector('#thread');
+    const field = document.querySelector('#message');
+    const context = document.querySelector('#context');
+    const newChat = document.querySelector('#new-chat');
+    const send = document.querySelector('#send');
+    const sessionKey = 'xindus-chat-session';
+
+    function bubble(kind, message, claims = []) {
+      const card = document.createElement('div');
+      card.className = 'bubble ' + kind;
+      card.textContent = message;
+      if (claims.length) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        const list = document.createElement('ul');
+        summary.textContent = 'Tracking evidence';
+        details.append(summary, list);
+        for (const claim of claims) {
+          const item = document.createElement('li');
+          const {event_refs, rule_keys, snapshot_id, metadata} = claim.evidence;
+          const refs = [...event_refs, ...rule_keys, snapshot_id, metadata].filter(Boolean);
+          item.textContent = claim.kind + ' · ' + refs.join(', ');
+          list.append(item);
+        }
+        card.append(details);
+      }
+      thread.append(card);
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function greet() {
+      bubble('agent', 'Ask me about a shipment. Try “Why hasn’t XND-0007 moved?”');
+    }
+
+    if (location.protocol === 'file:') {
+      const link = document.createElement('a');
+      link.href = 'http://127.0.0.1:8000/';
+      link.textContent = 'Open the running chat at http://127.0.0.1:8000/';
+      bubble('agent', 'Start Uvicorn and open the chat through its localhost URL.');
+      thread.append(link);
+      field.disabled = send.disabled = newChat.disabled = true;
+    } else {
+      greet();
+    }
+    newChat.addEventListener('click', () => {
+      sessionStorage.removeItem(sessionKey);
+      thread.replaceChildren();
+      context.textContent = 'New chat';
+      greet();
+      field.focus();
+    });
+
+    document.querySelector('#composer').addEventListener('submit', async event => {
+      event.preventDefault();
+      const message = field.value.trim();
+      if (!message) return;
+      const payload = {message, audience: document.querySelector('#audience').value};
+      const sessionId = sessionStorage.getItem(sessionKey);
+      const cutoff = document.querySelector('#cutoff').value;
+      if (sessionId) payload.session_id = sessionId;
+      if (cutoff) payload.as_of = cutoff + ':00Z';
+      bubble('user', message);
+      field.value = '';
+      newChat.disabled = send.disabled = true;
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+        });
+        const reply = await response.json();
+        if (reply.session_id) sessionStorage.setItem(sessionKey, reply.session_id);
+        bubble('agent', reply.draft?.text || reply.message || 'Check your message and UTC cutoff.', reply.draft?.claims);
+        const time = reply.as_of ? reply.as_of.replace('T', ' ').replace(/(?:\+00:00|Z)$/, ' UTC') : '';
+        const budget = reply.remaining_tool_calls == null ? '' : reply.remaining_tool_calls + ' tool calls left';
+        const mode = reply.agent_outcome === 'fallback' ? 'Template reply' : '';
+        context.textContent = [time, budget, mode].filter(Boolean).join(' · ');
+      } catch (error) {
+        bubble('agent', 'Could not reach the tracking service.');
+      } finally {
+        newChat.disabled = send.disabled = false;
+        field.focus();
+      }
+    });
+  </script>
+</body>
+</html>

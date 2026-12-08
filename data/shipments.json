@@ -1,0 +1,226 @@
+[
+  {
+    "shipment": {"shipment_id":"XND-0001","seller":"Demo seller 1","customer":"Demo customer 1","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0001","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0001","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0001","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0001","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0001","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0001","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0001","received_at":"2026-11-30T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-30T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"ups","shipment_id":"XND-0001","received_at":"2026-12-01T09:00:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-12-01T09:00:00Z","milestone":"last_mile_transit","location":"Columbus, OH"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0002","seller":"Demo seller 2","customer":"Demo customer 2","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0002","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-29T08:00:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-11-29T08:00:00Z","milestone":"last_mile_transit"},
+      {"source":"xindus","shipment_id":"XND-0002","received_at":"2026-11-30T09:00:00Z","event_id":"out_for_delivery","kind":"milestone","event_at":"2026-11-30T09:00:00Z","milestone":"out_for_delivery"},
+      {"source":"ups","shipment_id":"XND-0002","received_at":"2026-11-30T17:00:00Z","event_id":"delivered","kind":"milestone","event_at":"2026-11-30T17:00:00Z","milestone":"delivered"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0003","seller":"Demo seller 3","customer":"Demo customer 3","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0003","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0003","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"india-broker","shipment_id":"XND-0003","received_at":"2026-11-28T12:00:00Z","event_id":"export-review","kind":"exception_opened","event_at":"2026-11-28T12:00:00Z","stage":"export_filed","reason":"export_hold"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0004","seller":"Demo seller 4","customer":"Demo customer 4","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0004","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0004","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0004","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"airline","shipment_id":"XND-0004","received_at":"2026-11-26T12:00:00Z","event_id":"connection","kind":"exception_opened","event_at":"2026-11-26T12:00:00Z","stage":"export_cleared","reason":"missed_connection"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0005","seller":"Demo seller 5","customer":"Demo customer 5","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0005","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0005","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0005","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0005","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0005","received_at":"2026-11-29T06:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-29T06:00:00Z","milestone":"us_arrival"},
+      {"source":"us-broker","shipment_id":"XND-0005","received_at":"2026-11-29T12:00:00Z","event_id":"invoice-hold","kind":"exception_opened","event_at":"2026-11-29T12:00:00Z","stage":"us_arrival","reason":"missing_documents","action":"Submit the commercial invoice","owner":"seller","channel":"the broker portal"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0006","seller":"Demo seller 6","customer":"Demo customer 6","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0006","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0006","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0006","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0006","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0006","received_at":"2026-11-29T06:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-29T06:00:00Z","milestone":"us_arrival"},
+      {"source":"us-broker","shipment_id":"XND-0006","received_at":"2026-11-29T12:00:00Z","event_id":"duty-hold","kind":"exception_opened","event_at":"2026-11-29T12:00:00Z","stage":"us_arrival","reason":"duty_due"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0007","seller":"Demo seller 7","customer":"Demo customer 7","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0007","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0007","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0007","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0007","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0007","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0007","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0007","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0008","seller":"Demo seller 8","customer":"Demo customer 8","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0008","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0008","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0008","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0008","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0008","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0008","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0008","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"ups","shipment_id":"XND-0008","received_at":"2026-11-30T12:00:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-11-30T12:00:00Z","milestone":"last_mile_transit"},
+      {"source":"ups","shipment_id":"XND-0008","received_at":"2026-11-30T18:00:00Z","event_id":"delivered","kind":"milestone","event_at":"2026-11-30T18:00:00Z","milestone":"delivered"},
+      {"source":"local-partner","shipment_id":"XND-0008","received_at":"2026-12-01T08:00:00Z","event_id":"delivery-dispute","kind":"delivery_disputed","event_at":"2026-12-01T08:00:00Z","target":"ups:XND-0008:delivered:v1"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0009","seller":"Demo seller 9","customer":"Demo customer 9","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0009","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0009","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0009","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0009","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0009","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0009","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0009","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"ups","shipment_id":"XND-0009","received_at":"2026-12-01T12:10:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-12-01T09:00:00Z","milestone":"last_mile_transit","location":"Denver, CO","available_at":"2026-12-01T12:30:00Z"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0010","seller":"Demo seller 10","customer":"Demo customer 10","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": []
+  },
+  {
+    "shipment": {"shipment_id":"XND-0011","seller":"Demo seller 11","customer":"Demo customer 11","destination":{"city":"Los Angeles","timezone":"America/Los_Angeles"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-11-30"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0011","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0011","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0011","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0011","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0011","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0011","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0011","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"ups","shipment_id":"XND-0011","received_at":"2026-11-30T22:00:00Z","event_id":"out_for_delivery","kind":"milestone","event_at":"2026-11-30T22:00:00Z","milestone":"out_for_delivery","location":"Los Angeles, CA"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0012","seller":"Demo seller 12","customer":"Demo customer 12","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0012","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0012","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0012","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0012","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0012","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0012","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0012","received_at":"2026-11-30T12:00:00Z","event_id":"label","kind":"label_created","event_at":"2026-11-30T12:00:00Z","carrier_reference":{"carrier":"UPS","tracking_number":"DEMO-UPS-0012"}}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0013","seller":"Demo seller 13","customer":"Demo customer 13","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0013","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0013","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0013","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0013","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0013","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0013","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0013","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"ups","shipment_id":"XND-0013","received_at":"2026-11-28T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0014","seller":"Demo seller 14","customer":"Demo customer 14","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0014","received_at":"2026-11-30T07:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-30T07:00:00Z","milestone":"us_arrival"},
+      {"source":"ups","shipment_id":"XND-0014","received_at":"2026-12-01T08:00:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-12-01T08:00:00Z","milestone":"last_mile_transit"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0015","seller":"Demo seller 15","customer":"Demo customer 15","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0015","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-12-01T09:00:00Z","event_id":"out_for_delivery","kind":"milestone","event_at":"2026-12-01T09:00:00Z","milestone":"out_for_delivery"},
+      {"source":"xindus","shipment_id":"XND-0015","received_at":"2026-12-01T10:00:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-11-29T11:00:00Z","milestone":"last_mile_transit"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0016","seller":"Demo seller 16","customer":"Demo customer 16","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0016","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0016","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0016","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0016","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0016","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0016","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0016","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"ups","shipment_id":"XND-0016","received_at":"2026-11-30T12:00:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-11-30T12:00:00Z","milestone":"last_mile_transit","location":"Dallas, TX"},
+      {"source":"ups","shipment_id":"XND-0016","received_at":"2026-12-01T08:00:00Z","event_id":"last_mile_transit","kind":"milestone","event_at":"2026-11-30T12:00:00Z","milestone":"last_mile_transit","location":"Austin, TX"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0017","seller":"Demo seller 17","customer":"Demo customer 17","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-11-28"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0017","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0017","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0017","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0017","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0017","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0017","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"},
+      {"source":"ups","shipment_id":"XND-0017","received_at":"2026-11-26T12:00:00Z","event_id":"carrier_handover","kind":"milestone","event_at":"2026-11-26T12:00:00Z","milestone":"carrier_handover","location":"Louisville, KY"},
+      {"source":"ups","shipment_id":"XND-0017","received_at":"2026-11-30T16:00:00Z","event_id":"delivered","kind":"milestone","event_at":"2026-11-30T16:00:00Z","milestone":"delivered"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0018","seller":"Demo seller 18","customer":"Demo customer 18","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0018","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0018","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0018","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"airline","shipment_id":"XND-0018","received_at":"2026-11-26T12:00:00Z","event_id":"connection","kind":"exception_opened","event_at":"2026-11-26T12:00:00Z","stage":"export_cleared","reason":"missed_connection"},
+      {"source":"airline","shipment_id":"XND-0018","received_at":"2026-11-30T22:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-30T22:00:00Z","milestone":"flight_departed"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0019","seller":"Demo seller 19","customer":"Demo customer 19","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0019","received_at":"2026-11-29T13:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-29T12:00:00","milestone":"pickup"}
+    ]
+  },
+  {
+    "shipment": {"shipment_id":"XND-0020","seller":"Demo seller 20","customer":"Demo customer 20","destination":{"city":"New York","timezone":"America/New_York"},"last_mile_carrier":"UPS","promised_delivery_date":"2026-12-03"},
+    "events": [
+      {"source":"xindus","shipment_id":"XND-0020","received_at":"2026-11-24T12:00:00Z","event_id":"pickup","kind":"milestone","event_at":"2026-11-24T12:00:00Z","milestone":"pickup"},
+      {"source":"xindus","shipment_id":"XND-0020","received_at":"2026-11-24T16:00:00Z","event_id":"export_filed","kind":"milestone","event_at":"2026-11-24T16:00:00Z","milestone":"export_filed"},
+      {"source":"xindus","shipment_id":"XND-0020","received_at":"2026-11-25T00:00:00Z","event_id":"export_cleared","kind":"milestone","event_at":"2026-11-25T00:00:00Z","milestone":"export_cleared"},
+      {"source":"xindus","shipment_id":"XND-0020","received_at":"2026-11-25T04:00:00Z","event_id":"flight_departed","kind":"milestone","event_at":"2026-11-25T04:00:00Z","milestone":"flight_departed"},
+      {"source":"xindus","shipment_id":"XND-0020","received_at":"2026-11-25T20:00:00Z","event_id":"us_arrival","kind":"milestone","event_at":"2026-11-25T20:00:00Z","milestone":"us_arrival"},
+      {"source":"xindus","shipment_id":"XND-0020","received_at":"2026-11-26T04:00:00Z","event_id":"import_cleared","kind":"milestone","event_at":"2026-11-26T04:00:00Z","milestone":"import_cleared"}
+    ]
+  }
+]
